@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un pottery date para Natalie</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Caveat:wght@500;700&family=Rubik+Bubbles&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5e9;--blue:#bcd9ee;--deep:#2f5373;--card:#fffdf7;--clay:#e3cbaa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#172636;--blue:#35546f;--deep:#f6ecd8;--card:#20354a;--clay:#d9bd98;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--deep);font:300 1.1rem/1.65 Fraunces,Georgia,serif;text-align:center;overflow-x:hidden}
+section{max-width:34rem;margin:0 auto;padding:3rem 1.4rem}
+h1{font:500 clamp(2.2rem,9vw,3.4rem)/1.1 Fraunces,Georgia,serif}
+.hand{font:700 1.7rem/1.3 Caveat,cursive}
+svg{width:min(100%,19rem);display:block;margin:1.5rem auto}
+#pot{fill:var(--clay);stroke:var(--deep);stroke-width:2;transition:fill 1.2s}
+#pot.glazed{fill:var(--blue)}
+.ring{fill:none;stroke:var(--deep);stroke-width:2;stroke-dasharray:14 10;animation:spin 1.2s linear infinite}
+@keyframes spin{to{stroke-dashoffset:-48}}
+button{font:700 1.5rem Caveat,cursive;background:var(--deep);color:var(--bg);border:0;border-radius:99px;padding:.6rem 1.8rem;margin:.4rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.js #invite{display:none}
+.js #invite.open{display:block}
+.photos{display:flex;gap:.8rem;justify-content:center;margin:2rem 0}
+.photo{flex:1;aspect-ratio:3/4.4;border-radius:99px 99px 14px 14px;background:var(--blue) center/cover;border:6px solid var(--card)}
+.photo:nth-child(2){transform:translateY(-1.2rem)}
+.details{background:var(--card);border-radius:48% 48% 24px 24px/90px 90px 24px 24px;padding:3rem 1.4rem 2rem;margin:2rem 0}
+.details p{margin-bottom:.8rem}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:2rem 0}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid var(--card);border-radius:99px 99px 14px 14px;cursor:pointer;animation:breathe 4s ease-in-out infinite alternate}
+.gallery img:nth-child(4n+2),.gallery img:nth-child(4n+3){animation-delay:-4s}
+@keyframes breathe{from{transform:scale(.86)}to{transform:scale(1.04)}}
+dialog{border:0;background:none;padding:0;max-width:94vw;margin:auto}
+dialog img{display:block;max-width:94vw;max-height:88vh;border-radius:14px}
+dialog::backdrop{background:#0d1b2acc}
+#theme{position:fixed;top:calc(.6rem + env(safe-area-inset-top,0px));right:.6rem;font-size:1.2rem;padding:.3rem 1rem;z-index:5}
+.letter{font-size:1.2rem}
+body.y2k{--bg:#d6ecff;--blue:#8fcaff;--deep:#23358f;--card:#fff9e8;--clay:#ffe9c4;color-scheme:light;font-family:Silkscreen,monospace;font-size:.95rem;background-image:radial-gradient(#fff 2px,transparent 3px),linear-gradient(160deg,#d6ecff,#fff6df,#b9dcff);background-size:26px 26px,100% 100%}
+.y2k h1,.y2k .hand{font-family:"Rubik Bubbles",cursive;font-weight:400;text-shadow:2px 2px 0 #fff,4px 4px 0 var(--blue)}
+.y2k button{font-family:Silkscreen,monospace;font-size:1rem;color:var(--deep);background:linear-gradient(#fff,#a9d6ff 48%,#76bcff 52%,#cfe9ff);border:2px solid var(--deep);box-shadow:3px 3px 0 var(--deep)}
+.y2k .details{border-radius:10px;border:3px solid var(--deep);box-shadow:7px 7px 0 var(--blue)}
+.y2k .gallery img{border-radius:8px;border-color:#fff;outline:3px solid var(--deep);box-shadow:6px 6px 0 var(--blue)}
+.y2k h1::before,.y2k h1::after{content:" ✦ "}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="theme" aria-pressed="false">Y2K mode ✨</button>
+<section>
+  <h1 id="title"></h1>
+  <p class="hand" id="hint">Hay algo waiting for you inside this clay</p>
+  <svg viewBox="0 0 300 300" role="img" aria-label="Clay on a pottery wheel">
+    <path id="pot"/>
+    <ellipse cx="150" cy="265" rx="115" ry="18" fill="var(--blue)"/>
+    <ellipse class="ring" cx="150" cy="265" rx="92" ry="12"/>
+  </svg>
+  <button id="shape">Shape the clay, mi amor</button>
+</section>
+
+<section id="invite" tabindex="-1">
+  <p class="letter" id="message"></p>
+  <div class="gallery">
+    <img src="photos/1.webp" alt="Nosotros, photo 1">
+    <img src="photos/2.webp" alt="Nosotros, photo 2">
+    <img src="photos/3.webp" alt="Nosotros, photo 3">
+    <img src="photos/4.webp" alt="Nosotros, photo 4">
+    <img src="photos/5.webp" alt="Nosotros, photo 5">
+    <img src="photos/6.webp" alt="Nosotros, photo 6">
+    <img src="photos/7.webp" alt="Nosotros, photo 7">
+    <img src="photos/8.webp" alt="Nosotros, photo 8">
+    <img src="photos/9.webp" alt="Nosotros, photo 9">
+    <img src="photos/10.webp" alt="Nosotros, photo 10">
+  </div>
+  <div class="details">
+    <p class="hand">Pottery date night</p>
+    <p>At my place :3</p>
+  </div>
+  <p class="hand" id="ask">Quieres ser my pottery partner?</p>
+  <div id="answers"><button>Sí!</button><button>Yes, obvio</button></div>
+</section>
+
+<dialog id="zoom"><img alt="Nuestra foto"></dialog>
+
+<script>
+// EDIT YOUR TEXT HERE
+const TEXT = {
+  title: "Natalie, wanna make something conmigo?",
+  message: "Hola Mi Natalie, debido a mis limitaciones artisticas se me ocurrio la idea de hacer un pottery night together! Para que puedas hacer tu mejor ilustracion en caso de que la mia para ti no cumpla tus expectativas jaja! Asi que te invito a un pottery date at my place! :3 Feliz navidad y te amo mucho mi amor!",
+  yes: "Yay, it's a date! Te amo mucho 💙"
+};
+
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+["title","message"].forEach(k => $(k).textContent = TEXT[k]);
+
+// Half widths of the pot from rim to base: lump, cylinder, bowl, vase
+const SHAPES = [
+  [10,38,58,70,80,88,82],
+  [46,46,46,46,46,46,46],
+  [92,90,86,80,70,56,40],
+  [40,26,30,62,78,64,42]
+];
+let now = [...SHAPES[0]], step = 0;
+function draw(w){
+  const y = i => 75 + i * 31.6;
+  let d = `M${150-w[0]} ${y(0)}`;
+  for(let i=1;i<7;i++) d += ` Q${150-w[i-1]} ${y(i)-16} ${150-w[i]} ${y(i)}`;
+  d += ` L${150+w[6]} ${y(6)}`;
+  for(let i=5;i>=0;i--) d += ` Q${150+w[i]} ${y(i)+16} ${150+w[i]} ${y(i)}`;
+  $("pot").setAttribute("d", d + "Z");
+}
+draw(now);
+
+$("shape").onclick = () => {
+  const from = [...now], to = SHAPES[++step], start = performance.now();
+  $("shape").disabled = true;
+  requestAnimationFrame(function tick(t){
+    const p = Math.max(0, Math.min((t - start) / 700, 1));
+    now = from.map((v,i) => v + (to[i] - v) * p);
+    draw(now);
+    if(p < 1) return requestAnimationFrame(tick);
+    $("shape").disabled = false;
+    $("hint").textContent = ["", "Sigue, beautiful hands", "Casi there", "Hecho just for you"][step];
+    if(step === 3){
+      $("pot").classList.add("glazed");
+      $("shape").hidden = true;
+      $("invite").classList.add("open");
+      setTimeout(() => $("invite").scrollIntoView({behavior:"smooth"}), 900);
+    }
+  });
+};
+
+$("theme").onclick = () => {
+  const on = document.body.classList.toggle("y2k");
+  $("theme").setAttribute("aria-pressed", on);
+  $("theme").textContent = on ? "Modern mode" : "Y2K mode ✨";
+};
+
+document.querySelector(".gallery").onclick = e => {
+  if(e.target.tagName !== "IMG") return;
+  $("zoom").firstElementChild.src = e.target.src;
+  $("zoom").showModal();
+};
+$("zoom").onclick = () => $("zoom").close();
+
+$("answers").onclick = e => {
+  if(e.target.tagName !== "BUTTON") return;
+  $("ask").textContent = TEXT.yes;
+  $("answers").hidden = true;
+};
+</script>
+</body>
+</html>
